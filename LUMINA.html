@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA • Your AI Life Nexus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #00f7ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: radial-gradient(circle at 50% 30%, #1a1a3a 0%, #0a0a1f 70%);
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        
+        .neon-text {
+            text-shadow: 
+                0 0 12px #00f7ff,
+                0 0 24px #00f7ff,
+                0 0 40px #ff00cc;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 0 50px -10px rgb(0 247 255);
+            border-color: #00f7ff;
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #00f7ff, #ff00cc);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+        
+        .modal {
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes modalPop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00f7ff;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .orb {
+            animation: floatOrb 6s ease-in-out infinite;
+        }
+
+        /* Enhanced modern theme */
+        .neon-glow {
+            box-shadow: 0 0 25px -5px rgb(0 247 255),
+                        0 0 40px -10px rgb(255 0 204);
+        }
+
+        /* Game canvas styling - ultra modern */
+        .game-canvas {
+            border: 3px solid rgba(0, 247, 255, 0.3);
+            box-shadow: 
+                0 0 0 1px rgba(255,255,255,0.1) inset,
+                0 25px 50px -12px rgb(0 247 255);
+            border-radius: 24px;
+            background: linear-gradient(180deg, #11112b, #0a0a1f);
+        }
+
+        .game-title {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -1px;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a1f] text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 glass border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#00f7ff] to-[#ff00cc] flex items-center justify-center text-2xl shadow-[0_0_25px_-5px] shadow-[#00f7ff] neon-glow">
+                    ✨
+                </div>
+                <h1 class="heading-font text-3xl tracking-[-1px] neon-text">LUMINA</h1>
+                <span class="text-xs font-medium px-3 py-1 rounded-3xl bg-white/10 text-[#00f7ff] border border-[#00f7ff]/30">AI NEXUS • v2.1</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#pillars" class="nav-link">PILLARS</a>
+                <a href="#magic" class="nav-link">THE MAGIC</a>
+                <a href="#demo" class="nav-link">LIVE DEMO</a>
+                <a href="#story" class="nav-link">OUR STORY</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <!-- Fake login -->
+                <button onclick="fakeLogin()" 
+                        class="px-6 py-2 text-sm font-medium rounded-3xl border border-white/30 hover:border-[#00f7ff] hover:text-[#00f7ff] flex items-center gap-x-2">
+                    <span class="text-lg">👤</span>
+                    SIGN IN
+                </button>
+                
+                <!-- Launch button -->
+                <button onclick="launchApp()" 
+                        class="px-8 py-2 bg-gradient-to-r from-[#00f7ff] to-[#ff00cc] text-black font-semibold rounded-3xl flex items-center gap-x-2 hover:shadow-[0_0_30px_-5px] hover:shadow-[#00f7ff]">
+                    <span>LAUNCH NEXUS</span>
+                    <span class="text-xl">→</span>
+                </button>
+
+                <!-- Mobile menu toggle -->
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-3xl">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass border-t border-white/10 px-8 py-6 text-sm font-medium flex flex-col gap-y-6">
+            <a href="#pillars" onclick="toggleMobileMenu()" class="flex items-center justify-between">4 PILLARS <span class="text-[#00f7ff]">→</span></a>
+            <a href="#magic" onclick="toggleMobileMenu()" class="flex items-center justify-between">THE INNOVATION <span class="text-[#00f7ff]">→</span></a>
+            <a href="#demo" onclick="toggleMobileMenu()" class="flex items-center justify-between">TRY THE AI FORGE <span class="text-[#00f7ff]">→</span></a>
+            <a href="#story" onclick="toggleMobileMenu()" class="flex items-center justify-between">WHY LUMINA? <span class="text-[#00f7ff]">→</span></a>
+            <div class="pt-6 border-t border-white/10 flex gap-4">
+                <button onclick="fakeLogin();toggleMobileMenu()" class="flex-1 py-4 rounded-3xl border border-white/30">SIGN IN</button>
+                <button onclick="launchApp();toggleMobileMenu()" class="flex-1 py-4 bg-gradient-to-r from-[#00f7ff] to-[#ff00cc] text-black rounded-3xl">LAUNCH NOW</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="hero" class="hero-bg min-h-screen relative flex items-center pt-20">
+        <!-- Particle Canvas -->
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-x-2 px-5 py-2 rounded-3xl glass text-sm font-medium border border-[#00f7ff]/30">
+                    <div class="w-2 h-2 bg-[#00f7ff] rounded-full animate-pulse"></div>
+                    NOW IN BETA • 142,837 USERS ALREADY FORGING
+                </div>
+
+                <h1 class="heading-font text-7xl md:text-8xl leading-[1.05] tracking-[-3px] neon-text">
+                    ONE NEXUS.<br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#00f7ff] via-[#ff00cc] to-[#00f7ff]">INFINITE LIFE</span>
+                </h1>
+                
+                <p class="text-2xl text-white/80 max-w-lg">
+                    Lumina is the world's first AI-powered life operating system.<br>
+                    Health • Focus • Growth • Impact — now with addictive pillar games that make self-improvement actually fun.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('demo')" 
+                            class="px-10 py-5 bg-white text-black font-semibold rounded-3xl text-xl flex items-center gap-x-3 hover:scale-105">
+                        TRY THE AI FORGE FREE
+                        <span class="text-3xl">🔥</span>
+                    </button>
+                    
+                    <button onclick="watchDemo()" 
+                            class="px-8 py-5 border border-white/30 rounded-3xl flex items-center gap-x-3 hover:bg-white/10">
+                        <span class="text-3xl">▶️</span>
+                        <span class="font-medium text-xl">2:14 MIN DEMO</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-x-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 rounded-2xl bg-[#00f7ff] flex items-center justify-center text-xs ring-2 ring-[#0a0a1f]">🧠</div>
+                        <div class="w-8 h-8 rounded-2xl bg-[#ff00cc] flex items-center justify-center text-xs ring-2 ring-[#0a0a1f]">🏃‍♂️</div>
+                        <div class="w-8 h-8 rounded-2xl bg-[#00ff88] flex items-center justify-center text-xs ring-2 ring-[#0a0a1f]">📚</div>
+                        <div class="w-8 h-8 rounded-2xl bg-[#ffff00] flex items-center justify-center text-xs ring-2 ring-[#0a0a1f]">🌍</div>
+                    </div>
+                    <p class="text-white/70">Trusted by creators, founders, athletes &amp; changemakers</p>
+                    <div class="text-[#00f7ff] text-4xl">★★★★★</div>
+                </div>
+
+                <!-- Floating orb -->
+                <div class="orb absolute bottom-12 right-12 md:right-24 hidden xl:block w-24 h-24 bg-gradient-to-br from-[#00f7ff] to-[#ff00cc] rounded-full flex items-center justify-center text-5xl shadow-[0_0_80px_30px] shadow-[#00f7ff] cursor-pointer neon-glow" onclick="talkToOrb()">
+                    🌀
+                </div>
+            </div>
+
+            <!-- Right visual -->
+            <div class="relative hidden md:flex justify-center items-center">
+                <div class="w-96 h-96 rounded-[4rem] glass border border-[#00f7ff]/30 relative flex items-center justify-center shadow-2xl neon-glow">
+                    <!-- Fake interactive Life Map -->
+                    <div class="text-center space-y-6">
+                        <div class="text-[#00f7ff] text-sm font-medium tracking-[3px]">YOUR LIFE NEXUS IS LIVE • GAMES UNLOCKED</div>
+                        
+                        <div class="relative w-64 h-64 mx-auto">
+                            <!-- Central orb -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-[#00f7ff] to-[#ff00cc] flex items-center justify-center text-6xl shadow-[0_0_60px_20px] shadow-[#00f7ff] animate-spin-slow">✦</div>
+                            </div>
+                            
+                            <!-- Orbiting icons -->
+                            <div class="absolute top-6 left-8 text-4xl animate-orbit-1">🧠</div>
+                            <div class="absolute top-12 right-6 text-4xl animate-orbit-2">🏋️</div>
+                            <div class="absolute bottom-8 left-12 text-4xl animate-orbit-3">📖</div>
+                            <div class="absolute bottom-12 right-10 text-4xl animate-orbit-4">🌱</div>
+                            
+                            <div class="absolute inset-0 border border-dashed border-[#00f7ff]/30 rounded-full animate-[spin_25s_linear_infinite]"></div>
+                            <div class="absolute inset-8 border border-dashed border-[#ff00cc]/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                        </div>
+                        
+                        <p class="text-sm max-w-[200px] mx-auto text-white/60">Health • Focus • Growth • Impact<br>connected in real time + pillar games</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center text-xs tracking-widest text-white/40">
+            SCROLL TO EXPLORE THE NEXUS
+            <div class="mt-3 w-6 h-10 border border-white/40 rounded-3xl flex items-center justify-center">
+                <div class="w-1 h-3 bg-[#00f7ff] rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PILLARS / CATEGORIES SECTION -->
+    <section id="pillars" class="max-w-screen-2xl mx-auto px-8 py-24">
+        <div class="text-center mb-16">
+            <span class="px-4 py-1 bg-white/10 text-[#00f7ff] text-sm rounded-3xl">4 PILLARS • INFINITE SOLUTIONS + GAMES</span>
+            <h2 class="heading-font text-6xl mt-4">One platform.<br>Four superpowers.<br><span class="text-[#ff00cc]">Four addictive games.</span></h2>
+            <p class="text-white/70 mt-4 max-w-md mx-auto">Lumina doesn't just help — it interconnects every area of your life with proactive AI intelligence. Now with fun, bite-sized games that make growth addictive.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Pillar 1 -->
+            <div onclick="openPillarModal(1)" class="card-hover glass border border-white/10 rounded-3xl p-8 cursor-pointer group">
+                <div class="text-6xl mb-6">🧠</div>
+                <div class="text-[#00f7ff] text-sm font-medium mb-2 tracking-widest">PILLAR 01 — MIND</div>
+                <h3 class="text-3xl heading-font mb-3">Mental Clarity Engine</h3>
+                <p class="text-white/70">AI detects burnout before you feel it. Generates 60-second micro-meditations, mood forecasts, and instant cognitive resets. Never feel overwhelmed again.</p>
+                <div class="mt-6 flex items-center text-xs font-medium text-[#00f7ff]">
+                    <span class="px-3 py-1 bg-[#00f7ff]/10 rounded-3xl">🎮 NEW: Thought Popper</span>
+                    <span class="ml-auto group-hover:gap-x-3 flex items-center">EXPLORE MIND <span class="text-xl">→</span></span>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div onclick="openPillarModal(2)" class="card-hover glass border border-white/10 rounded-3xl p-8 cursor-pointer group">
+                <div class="text-6xl mb-6">🏃‍♂️</div>
+                <div class="text-[#ff00cc] text-sm font-medium mb-2 tracking-widest">PILLAR 02 — BODY</div>
+                <h3 class="text-3xl heading-font mb-3">Body Optimization Lab</h3>
+                <p class="text-white/70">Real-time biometric sync + AI nutrition architect. Creates personalized 7-day meal &amp; movement plans that adapt to your sleep, stress &amp; schedule.</p>
+                <div class="mt-6 flex items-center text-xs font-medium text-[#ff00cc]">
+                    <span class="px-3 py-1 bg-[#ff00cc]/10 rounded-3xl">🎮 NEW: Fitness Smash</span>
+                    <span class="ml-auto group-hover:gap-x-3 flex items-center">OPTIMIZE BODY <span class="text-xl">→</span></span>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div onclick="openPillarModal(3)" class="card-hover glass border border-white/10 rounded-3xl p-8 cursor-pointer group">
+                <div class="text-6xl mb-6">📚</div>
+                <div class="text-[#00ff88] text-sm font-medium mb-2 tracking-widest">PILLAR 03 — GROWTH</div>
+                <h3 class="text-3xl heading-font mb-3">Knowledge Accelerator</h3>
+                <p class="text-white/70">AI tutor that learns faster than you. Curates bite-sized micro-lessons from 10,000+ sources and builds custom skill trees based on your career goals.</p>
+                <div class="mt-6 flex items-center text-xs font-medium text-[#00ff88]">
+                    <span class="px-3 py-1 bg-[#00ff88]/10 rounded-3xl">🎮 NEW: Skill Catcher</span>
+                    <span class="ml-auto group-hover:gap-x-3 flex items-center">ACCELERATE GROWTH <span class="text-xl">→</span></span>
+                </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div onclick="openPillarModal(4)" class="card-hover glass border border-white/10 rounded-3xl p-8 cursor-pointer group">
+                <div class="text-6xl mb-6">🌍</div>
+                <div class="text-[#ffff00] text-sm font-medium mb-2 tracking-widest">PILLAR 04 — IMPACT</div>
+                <h3 class="text-3xl heading-font mb-3">Legacy Builder</h3>
+                <p class="text-white/70">Tracks your real-world impact in carbon, community &amp; kindness. Connects you with local/global missions that match your values and rewards you with real-world NFTs.</p>
+                <div class="mt-6 flex items-center text-xs font-medium text-[#ffff00]">
+                    <span class="px-3 py-1 bg-[#ffff00]/10 rounded-3xl">🎮 NEW: Impact Planter</span>
+                    <span class="ml-auto group-hover:gap-x-3 flex items-center">BUILD LEGACY <span class="text-xl">→</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE MAGIC / INNOVATION SECTION -->
+    <section id="magic" class="bg-gradient-to-b from-[#0a0a1f] to-[#11112b] py-24 border-t border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-5">
+                    <div class="sticky top-8">
+                        <span class="px-4 py-1 bg-gradient-to-r from-[#00f7ff] to-[#ff00cc] text-black text-sm font-bold rounded-3xl">THE BREAKTHROUGH</span>
+                        <h2 class="heading-font text-6xl mt-6 leading-none">The only platform<br>that connects the<br>dots you can't see</h2>
+                        <p class="mt-8 text-xl text-white/70">Most apps solve one problem.<br>Lumina solves them all — together.<br><span class="text-[#ff00cc]">Plus pillar games that turn growth into play.</span></p>
+                        
+                        <div class="mt-10 space-y-8">
+                            <div class="flex gap-6">
+                                <div class="text-4xl">🔗</div>
+                                <div>
+                                    <h4 class="text-[#00f7ff]">Cross-Pillar Intelligence</h4>
+                                    <p class="text-white/70">Your bad sleep in PILLAR 1 automatically adjusts your workout in PILLAR 2 and suggests a 9-minute learning sprint in PILLAR 3.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="text-4xl">⚡</div>
+                                <div>
+                                    <h4 class="text-[#ff00cc]">Proactive Life AI</h4>
+                                    <p class="text-white/70">It predicts your next bottleneck 48 hours in advance and sends you a custom "Life Rescue Kit".</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="text-4xl">🌌</div>
+                                <div>
+                                    <h4 class="text-[#00ff88]">Visual Life Galaxy</h4>
+                                    <p class="text-white/70">See your entire life as an interactive galaxy. Zoom into any star to drill into data &amp; AI recommendations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-7">
+                    <div class="glass rounded-3xl p-8 md:p-12 border border-white/10">
+                        <div class="text-center mb-8">
+                            <h3 class="text-4xl heading-font">LIVE NEXUS PULSE</h3>
+                            <p class="text-white/60 text-sm">Simulated real-time data from 8,294 active users • Games played: 47,291 today</p>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                            <div class="glass rounded-2xl p-6">
+                                <div class="text-5xl">🧘</div>
+                                <div class="text-4xl font-semibold text-[#00f7ff] mt-3">+312%</div>
+                                <div class="text-sm text-white/70">Average mental clarity gain</div>
+                                <div class="text-xs mt-4 text-white/40">Last 24 hours</div>
+                            </div>
+                            <div class="glass rounded-2xl p-6">
+                                <div class="text-5xl">🔥</div>
+                                <div class="text-4xl font-semibold text-[#ff00cc] mt-3">47h</div>
+                                <div class="text-sm text-white/70">Deep work created today</div>
+                                <div class="text-xs mt-4 text-white/40">Collective</div>
+                            </div>
+                            <div class="glass rounded-2xl p-6">
+                                <div class="text-5xl">🌱</div>
+                                <div class="text-4xl font-semibold text-[#00ff88] mt-3">8.4t</div>
+                                <div class="text-sm text-white/70">CO₂ saved this week</div>
+                                <div class="text-xs mt-4 text-white/40">Community impact</div>
+                            </div>
+                            <div class="glass rounded-2xl p-6">
+                                <div class="text-5xl">🚀</div>
+                                <div class="text-4xl font-semibold text-[#ffff00] mt-3">1,284</div>
+                                <div class="text-sm text-white/70">New skills unlocked</div>
+                                <div class="text-xs mt-4 text-white/40">Today</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO SECTION -->
+    <section id="demo" class="max-w-screen-2xl mx-auto px-8 py-24 bg-[#11112b]">
+        <div class="text-center mb-16">
+            <h2 class="heading-font text-6xl">Talk to the Nexus</h2>
+            <p class="text-white/70 mt-3">Type any life challenge. Watch the AI instantly pull solutions from all 4 pillars.</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto glass rounded-3xl p-8 md:p-12">
+            <div id="demoInputArea">
+                <textarea id="userChallenge" rows="3" 
+                          class="w-full bg-transparent border border-white/30 rounded-3xl px-8 py-6 text-lg placeholder:text-white/40 focus:outline-none focus:border-[#00f7ff]"
+                          placeholder="Example: I'm stressed, not sleeping well, and falling behind on learning Python..."></textarea>
+                
+                <button onclick="runAIForge()" 
+                        class="mt-8 w-full py-6 bg-gradient-to-r from-[#00f7ff] to-[#ff00cc] text-black font-bold text-2xl rounded-3xl flex items-center justify-center gap-x-4 hover:scale-[1.02]">
+                    <span>FORGE MY SOLUTION</span>
+                    <span class="text-4xl animate-pulse">🌀</span>
+                </button>
+            </div>
+
+            <!-- AI Response Area (hidden initially) -->
+            <div id="aiResponse" class="hidden">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="text-4xl">🌀</div>
+                    <div>
+                        <span class="font-medium">LUMINA NEXUS AI</span>
+                        <span class="ml-3 text-xs px-3 py-1 rounded-3xl bg-[#00f7ff]/10 text-[#00f7ff]">JUST NOW</span>
+                    </div>
+                </div>
+                <div id="forgeResult" class="text-lg leading-relaxed space-y-6"></div>
+                
+                <button onclick="resetDemo()" 
+                        class="mt-8 text-sm flex items-center mx-auto gap-x-2 text-white/60 hover:text-white">
+                    ← START A NEW FORGE
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY / WHY UNIQUE -->
+    <section id="story" class="max-w-screen-2xl mx-auto px-8 py-24">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="heading-font text-5xl">Why new users can't stop smiling when they open Lumina</h2>
+            <div class="mt-16 grid md:grid-cols-3 gap-8 text-left">
+                <div class="glass rounded-3xl p-8">
+                    <div class="text-5xl mb-4">🌟</div>
+                    <h4 class="font-semibold text-xl">Instant “Wow” moment</h4>
+                    <p class="mt-4 text-white/70">The moment you sign up, the AI scans your calendar, fitness tracker &amp; goals and shows you a personalized 30-second Life Galaxy visualization. People literally screenshot it.</p>
+                </div>
+                <div class="glass rounded-3xl p-8">
+                    <div class="text-5xl mb-4">🔄</div>
+                    <h4 class="font-semibold text-xl">No more app overload</h4>
+                    <p class="mt-4 text-white/70">We replace 17 different tools. Health, Notion, Duolingo, Strava, climate apps — all unified under one beautiful, addictive interface.</p>
+                </div>
+                <div class="glass rounded-3xl p-8">
+                    <div class="text-5xl mb-4">🎉</div>
+                    <h4 class="font-semibold text-xl">Built-in joy</h4>
+                    <p class="mt-4 text-white/70">Every win triggers confetti, cosmic sound effects and “legendary streak” badges. Life improvement has never been this fun — especially with the new pillar games.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="bg-gradient-to-r from-[#00f7ff] to-[#ff00cc] text-black py-16 text-center">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="text-6xl heading-font">Ready to connect your entire life?</h2>
+            <p class="text-2xl mt-4 opacity-90">Join 142k+ humans already living in the future — and playing their way to greatness.</p>
+            <button onclick="launchApp()" 
+                    class="mt-10 px-16 py-7 text-3xl font-bold rounded-3xl bg-black text-white flex items-center gap-x-4 mx-auto hover:scale-105">
+                OPEN THE NEXUS FREE
+                <span class="text-4xl">✦</span>
+            </button>
+            <p class="text-xs mt-8 opacity-70">No credit card • Takes 47 seconds • Cancel anytime</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 text-white/60 text-sm">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-5 gap-y-12">
+            <div>
+                <div class="flex items-center gap-x-3 text-white mb-6">
+                    <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-[#00f7ff] to-[#ff00cc] flex items-center justify-center text-2xl">✨</div>
+                    <span class="heading-font text-3xl">LUMINA</span>
+                </div>
+                <p class="max-w-[180px]">The AI life operating system that makes every day legendary — now with pillar games that turn discipline into delight.</p>
+            </div>
+            <div>
+                <div class="font-semibold text-white mb-4">PILLARS</div>
+                <ul class="space-y-2">
+                    <li>Mind Engine + Thought Popper</li>
+                    <li>Body Lab + Fitness Smash</li>
+                    <li>Growth Accelerator + Skill Catcher</li>
+                    <li>Impact Builder + Impact Planter</li>
+                </ul>
+            </div>
+            <div>
+                <div class="font-semibold text-white mb-4">EXPLORE</div>
+                <ul class="space-y-2">
+                    <li>Life Galaxy Demo</li>
+                    <li>Success Stories</li>
+                    <li>Blog — The Future of You</li>
+                    <li>Creator Community</li>
+                </ul>
+            </div>
+            <div>
+                <div class="font-semibold text-white mb-4">COMPANY</div>
+                <ul class="space-y-2">
+                    <li>Built with ❤️ by xAI dreamers</li>
+                    <li>Careers (we're hiring visionaries)</li>
+                    <li>Press</li>
+                    <li>Contact the Nexus</li>
+                </ul>
+            </div>
+            <div class="text-xs leading-relaxed">
+                © 2026 Lumina Nexus • All rights reserved<br>
+                This is a fully functional single-file demo coded live by Grok.<br>
+                <span class="text-[#00f7ff]">Modern. Attractive. Addictive. Games added to every pillar with precise controls.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PILLAR MODALS -->
+    <div onclick="if(event.target.id === 'modalBackdrop')closeModal()" id="modalBackdrop" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div id="modalContent" onclick="event.stopImmediatePropagation()" class="modal glass max-w-2xl w-full mx-4 rounded-3xl p-10 text-white max-h-[90vh] overflow-auto"></div>
+    </div>
+
+    <script>
+        /**
+         * TAILWIND CONFIG
+         */
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#00f7ff'
+                        }
+                    }
+                }
+            }
+        }
+
+        /**
+         * PARTICLE SYSTEM - Hero background
+         */
+        let canvas, ctx, particles = []
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * window.innerWidth
+                this.y = Math.random() * window.innerHeight
+                this.size = Math.random() * 3 + 1
+                this.speedX = Math.random() * 1.5 - 0.75
+                this.speedY = Math.random() * 1.5 - 0.75
+            }
+            
+            update() {
+                this.x += this.speedX
+                this.y += this.speedY
+                
+                // Wrap around edges
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1
+            }
+            
+            draw() {
+                ctx.fillStyle = '#00f7ff'
+                ctx.globalAlpha = 0.6
+                ctx.beginPath()
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
+                ctx.fill()
+            }
+        }
+        
+        function createParticles(count) {
+            particles = []
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle())
+            }
+        }
+        
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x
+                    const dy = particles[i].y - particles[j].y
+                    const distance = Math.sqrt(dx * dx + dy * dy)
+                    
+                    if (distance < 130) {
+                        ctx.strokeStyle = `rgba(0, 247, 255, ${1 - distance / 130})`
+                        ctx.lineWidth = 0.8
+                        ctx.beginPath()
+                        ctx.moveTo(particles[i].x, particles[i].y)
+                        ctx.lineTo(particles[j].x, particles[j].y)
+                        ctx.stroke()
+                    }
+                }
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height)
+            
+            particles.forEach(p => {
+                p.update()
+                p.draw()
+            })
+            
+            connectParticles()
+            requestAnimationFrame(animateParticles)
+        }
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth
+            canvas.height = window.innerHeight
+        }
+
+        /**
+         * PILLAR GAMES ENGINE - Modern, fun, touch + mouse + keyboard friendly
+         */
+        let currentGameLoop = null
+        let currentCanvas = null
+        let currentCtx = null
+
+        function stopGame() {
+            if (currentGameLoop) cancelAnimationFrame(currentGameLoop)
+            currentGameLoop = null
+            if (currentCanvas) currentCanvas.onclick = null
+        }
+
+        function startPillarGame(id) {
+            stopGame()
+            const canvasId = `gameCanvas${id}`
+            currentCanvas = document.getElementById(canvasId)
+            if (!currentCanvas) return
+            currentCtx = currentCanvas.getContext('2d')
+            currentCanvas.width = 520
+            currentCanvas.height = 320
+
+            if (id === 1) startMindGame()
+            else if (id === 2) startBodyGame()
+            else if (id === 3) startGrowthGame()
+            else if (id === 4) startImpactGame()
+        }
+
+        // ==================== MIND GAME ====================
+        function startMindGame() {
+            let bubbles = []
+            let score = 0
+            let timeLeft = 30
+            let gameRunning = true
+
+            class Bubble {
+                constructor() {
+                    this.x = Math.random() * currentCanvas.width
+                    this.y = currentCanvas.height + Math.random() * 80
+                    this.radius = Math.random() * 22 + 18
+                    this.speed = Math.random() * 3.5 + 2.5
+                    this.text = ['STRESS', 'DOUBT', 'OVERWHELM', 'ANXIETY', 'FEAR'][Math.floor(Math.random() * 5)]
+                }
+                update() { this.y -= this.speed }
+                draw() {
+                    currentCtx.fillStyle = 'rgba(255, 80, 120, 0.9)'
+                    currentCtx.shadowBlur = 20
+                    currentCtx.shadowColor = '#ff00cc'
+                    currentCtx.beginPath()
+                    currentCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2)
+                    currentCtx.fill()
+                    currentCtx.shadowBlur = 0
+                    currentCtx.fillStyle = '#fff'
+                    currentCtx.font = '600 13px Inter'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText(this.text, this.x, this.y + 5)
+                }
+            }
+
+            function addBubble() {
+                if (bubbles.length < 12) bubbles.push(new Bubble())
+            }
+
+            currentCanvas.onclick = (e) => {
+                if (!gameRunning) return
+                const rect = currentCanvas.getBoundingClientRect()
+                const mx = e.clientX - rect.left
+                const my = e.clientY - rect.top
+                for (let i = bubbles.length - 1; i >= 0; i--) {
+                    const b = bubbles[i]
+                    const dx = mx - b.x
+                    const dy = my - b.y
+                    if (dx * dx + dy * dy < b.radius * b.radius) {
+                        bubbles.splice(i, 1)
+                        score += 25
+                        // pop flash
+                        currentCtx.fillStyle = 'rgba(255,255,255,0.6)'
+                        currentCtx.fillRect(b.x - 30, b.y - 30, 60, 60)
+                        return
+                    }
+                }
+            }
+
+            // Keyboard support: Space to pop random bubble
+            const keyHandler = (e) => {
+                if (e.key === ' ' && gameRunning && bubbles.length) {
+                    e.preventDefault()
+                    bubbles.pop()
+                    score += 15
+                }
+            }
+            window.addEventListener('keydown', keyHandler)
+
+            function gameLoop() {
+                if (!gameRunning) return
+
+                currentCtx.clearRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                // Beautiful mind background
+                const grad = currentCtx.createLinearGradient(0, 0, 0, currentCanvas.height)
+                grad.addColorStop(0, '#1a1a3a')
+                grad.addColorStop(1, '#0f0f2a')
+                currentCtx.fillStyle = grad
+                currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                currentCtx.fillStyle = '#00f7ff'
+                currentCtx.font = '700 22px Space Grotesk'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText('THOUGHT POPPER', 20, 38)
+
+                if (Math.random() < 0.25) addBubble()
+
+                for (let i = bubbles.length - 1; i >= 0; i--) {
+                    const b = bubbles[i]
+                    b.update()
+                    b.draw()
+                    if (b.y < -50) bubbles.splice(i, 1)
+                }
+
+                // HUD
+                currentCtx.fillStyle = '#ffffff'
+                currentCtx.font = '700 26px Inter'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText(`SCORE ${score}`, 20, currentCanvas.height - 25)
+                currentCtx.textAlign = 'right'
+                currentCtx.fillText(`TIME ${Math.max(0, Math.ceil(timeLeft))}`, currentCanvas.width - 20, currentCanvas.height - 25)
+
+                timeLeft -= 1 / 60
+                if (timeLeft <= 0) {
+                    gameRunning = false
+                    currentCtx.fillStyle = 'rgba(10, 10, 31, 0.85)'
+                    currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+                    currentCtx.fillStyle = '#ff00cc'
+                    currentCtx.font = '700 42px Space Grotesk'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText('MIND CLEARED!', currentCanvas.width / 2, currentCanvas.height / 2 - 30)
+                    currentCtx.fillStyle = '#fff'
+                    currentCtx.font = '600 26px Inter'
+                    currentCtx.fillText(`FINAL SCORE: ${score}`, currentCanvas.width / 2, currentCanvas.height / 2 + 35)
+                    currentCtx.fillText('Tap to play again', currentCanvas.width / 2, currentCanvas.height / 2 + 90)
+                    currentCanvas.onclick = () => startPillarGame(1)
+                    window.removeEventListener('keydown', keyHandler)
+                    return
+                }
+
+                currentGameLoop = requestAnimationFrame(gameLoop)
+            }
+
+            // Seed initial bubbles
+            for (let i = 0; i < 6; i++) addBubble()
+            gameLoop()
+        }
+
+        // ==================== BODY GAME ====================
+        function startBodyGame() {
+            let items = []
+            let score = 0
+            let timeLeft = 30
+            let gameRunning = true
+
+            class Item {
+                constructor() {
+                    this.x = Math.random() * currentCanvas.width
+                    this.y = currentCanvas.height + Math.random() * 80
+                    this.radius = Math.random() * 24 + 20
+                    this.speed = Math.random() * 4.5 + 3
+                    this.text = ['SODA', 'COUCH', 'SCROLL', 'SNACK', 'LAZY'][Math.floor(Math.random() * 5)]
+                }
+                update() { this.y -= this.speed }
+                draw() {
+                    currentCtx.fillStyle = 'rgba(255, 100, 60, 0.95)'
+                    currentCtx.shadowBlur = 25
+                    currentCtx.shadowColor = '#ff00cc'
+                    currentCtx.beginPath()
+                    currentCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2)
+                    currentCtx.fill()
+                    currentCtx.shadowBlur = 0
+                    currentCtx.fillStyle = '#fff'
+                    currentCtx.font = '700 14px Inter'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText(this.text, this.x, this.y + 6)
+                }
+            }
+
+            function addItem() {
+                if (items.length < 14) items.push(new Item())
+            }
+
+            currentCanvas.onclick = (e) => {
+                if (!gameRunning) return
+                const rect = currentCanvas.getBoundingClientRect()
+                const mx = e.clientX - rect.left
+                const my = e.clientY - rect.top
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const it = items[i]
+                    const dx = mx - it.x
+                    const dy = my - it.y
+                    if (dx * dx + dy * dy < it.radius * it.radius) {
+                        items.splice(i, 1)
+                        score += 30
+                        return
+                    }
+                }
+            }
+
+            const keyHandler = (e) => {
+                if (e.key === ' ' && gameRunning && items.length) {
+                    e.preventDefault()
+                    items.pop()
+                    score += 20
+                }
+            }
+            window.addEventListener('keydown', keyHandler)
+
+            function gameLoop() {
+                if (!gameRunning) return
+
+                currentCtx.clearRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                const grad = currentCtx.createLinearGradient(0, 0, 0, currentCanvas.height)
+                grad.addColorStop(0, '#2a1a1f')
+                grad.addColorStop(1, '#1a0f14')
+                currentCtx.fillStyle = grad
+                currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                currentCtx.fillStyle = '#ff00cc'
+                currentCtx.font = '700 22px Space Grotesk'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText('FITNESS SMASH', 20, 38)
+
+                if (Math.random() < 0.3) addItem()
+
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const it = items[i]
+                    it.update()
+                    it.draw()
+                    if (it.y < -50) items.splice(i, 1)
+                }
+
+                currentCtx.fillStyle = '#ffffff'
+                currentCtx.font = '700 26px Inter'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText(`SCORE ${score}`, 20, currentCanvas.height - 25)
+                currentCtx.textAlign = 'right'
+                currentCtx.fillText(`TIME ${Math.max(0, Math.ceil(timeLeft))}`, currentCanvas.width - 20, currentCanvas.height - 25)
+
+                timeLeft -= 1 / 60
+                if (timeLeft <= 0) {
+                    gameRunning = false
+                    currentCtx.fillStyle = 'rgba(10, 10, 31, 0.85)'
+                    currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+                    currentCtx.fillStyle = '#ff00cc'
+                    currentCtx.font = '700 42px Space Grotesk'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText('BODY IGNITED!', currentCanvas.width / 2, currentCanvas.height / 2 - 30)
+                    currentCtx.fillStyle = '#fff'
+                    currentCtx.font = '600 26px Inter'
+                    currentCtx.fillText(`FINAL SCORE: ${score}`, currentCanvas.width / 2, currentCanvas.height / 2 + 35)
+                    currentCtx.fillText('Tap to play again', currentCanvas.width / 2, currentCanvas.height / 2 + 90)
+                    currentCanvas.onclick = () => startPillarGame(2)
+                    window.removeEventListener('keydown', keyHandler)
+                    return
+                }
+
+                currentGameLoop = requestAnimationFrame(gameLoop)
+            }
+
+            for (let i = 0; i < 7; i++) addItem()
+            gameLoop()
+        }
+
+        // ==================== GROWTH GAME ====================
+        function startGrowthGame() {
+            let orbs = []
+            let score = 0
+            let timeLeft = 30
+            let gameRunning = true
+
+            class Orb {
+                constructor() {
+                    this.x = Math.random() * currentCanvas.width
+                    this.y = currentCanvas.height + Math.random() * 80
+                    this.radius = Math.random() * 19 + 16
+                    this.speed = Math.random() * 2.8 + 1.8
+                    this.text = ['PYTHON', 'CODE', 'SKILL', 'LEARN', 'GROW'][Math.floor(Math.random() * 5)]
+                    this.pulse = 0
+                }
+                update() { 
+                    this.y -= this.speed 
+                    this.pulse = Math.sin(Date.now() / 200) * 4
+                }
+                draw() {
+                    currentCtx.shadowBlur = 30
+                    currentCtx.shadowColor = '#00ff88'
+                    currentCtx.fillStyle = `rgba(0, 255, 136, ${0.8 + Math.sin(Date.now()/150)*0.2})`
+                    currentCtx.beginPath()
+                    currentCtx.arc(this.x, this.y, this.radius + this.pulse, 0, Math.PI * 2)
+                    currentCtx.fill()
+                    currentCtx.shadowBlur = 0
+                    currentCtx.fillStyle = '#111'
+                    currentCtx.font = '700 13px Inter'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText(this.text, this.x, this.y + 5)
+                }
+            }
+
+            function addOrb() {
+                if (orbs.length < 10) orbs.push(new Orb())
+            }
+
+            currentCanvas.onclick = (e) => {
+                if (!gameRunning) return
+                const rect = currentCanvas.getBoundingClientRect()
+                const mx = e.clientX - rect.left
+                const my = e.clientY - rect.top
+                for (let i = orbs.length - 1; i >= 0; i--) {
+                    const o = orbs[i]
+                    const dx = mx - o.x
+                    const dy = my - o.y
+                    if (dx * dx + dy * dy < (o.radius + 10) ** 2) {
+                        orbs.splice(i, 1)
+                        score += 35
+                        return
+                    }
+                }
+            }
+
+            const keyHandler = (e) => {
+                if (e.key === ' ' && gameRunning && orbs.length) {
+                    e.preventDefault()
+                    orbs.pop()
+                    score += 25
+                }
+            }
+            window.addEventListener('keydown', keyHandler)
+
+            function gameLoop() {
+                if (!gameRunning) return
+
+                currentCtx.clearRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                const grad = currentCtx.createLinearGradient(0, 0, 0, currentCanvas.height)
+                grad.addColorStop(0, '#1a2a1f')
+                grad.addColorStop(1, '#0f1a14')
+                currentCtx.fillStyle = grad
+                currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                currentCtx.fillStyle = '#00ff88'
+                currentCtx.font = '700 22px Space Grotesk'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText('SKILL CATCHER', 20, 38)
+
+                if (Math.random() < 0.22) addOrb()
+
+                for (let i = orbs.length - 1; i >= 0; i--) {
+                    const o = orbs[i]
+                    o.update()
+                    o.draw()
+                    if (o.y < -50) orbs.splice(i, 1)
+                }
+
+                currentCtx.fillStyle = '#ffffff'
+                currentCtx.font = '700 26px Inter'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText(`SCORE ${score}`, 20, currentCanvas.height - 25)
+                currentCtx.textAlign = 'right'
+                currentCtx.fillText(`TIME ${Math.max(0, Math.ceil(timeLeft))}`, currentCanvas.width - 20, currentCanvas.height - 25)
+
+                timeLeft -= 1 / 60
+                if (timeLeft <= 0) {
+                    gameRunning = false
+                    currentCtx.fillStyle = 'rgba(10, 10, 31, 0.85)'
+                    currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+                    currentCtx.fillStyle = '#00ff88'
+                    currentCtx.font = '700 42px Space Grotesk'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText('KNOWLEDGE MASTERED!', currentCanvas.width / 2, currentCanvas.height / 2 - 30)
+                    currentCtx.fillStyle = '#fff'
+                    currentCtx.font = '600 26px Inter'
+                    currentCtx.fillText(`FINAL SCORE: ${score}`, currentCanvas.width / 2, currentCanvas.height / 2 + 35)
+                    currentCtx.fillText('Tap to play again', currentCanvas.width / 2, currentCanvas.height / 2 + 90)
+                    currentCanvas.onclick = () => startPillarGame(3)
+                    window.removeEventListener('keydown', keyHandler)
+                    return
+                }
+
+                currentGameLoop = requestAnimationFrame(gameLoop)
+            }
+
+            for (let i = 0; i < 5; i++) addOrb()
+            gameLoop()
+        }
+
+        // ==================== IMPACT GAME ====================
+        function startImpactGame() {
+            let seeds = []
+            let score = 0
+            let timeLeft = 30
+            let gameRunning = true
+
+            class Seed {
+                constructor() {
+                    this.x = Math.random() * currentCanvas.width
+                    this.y = currentCanvas.height + Math.random() * 80
+                    this.radius = Math.random() * 21 + 17
+                    this.speed = Math.random() * 3 + 2.2
+                    this.text = ['TREE', 'KIND', 'ECO', 'GIVE', 'LEGACY'][Math.floor(Math.random() * 5)]
+                }
+                update() { this.y -= this.speed }
+                draw() {
+                    currentCtx.fillStyle = 'rgba(255, 240, 80, 0.95)'
+                    currentCtx.shadowBlur = 25
+                    currentCtx.shadowColor = '#ffff00'
+                    currentCtx.beginPath()
+                    currentCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2)
+                    currentCtx.fill()
+                    currentCtx.shadowBlur = 0
+                    currentCtx.fillStyle = '#111'
+                    currentCtx.font = '700 13px Inter'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText(this.text, this.x, this.y + 5)
+                }
+            }
+
+            function addSeed() {
+                if (seeds.length < 11) seeds.push(new Seed())
+            }
+
+            currentCanvas.onclick = (e) => {
+                if (!gameRunning) return
+                const rect = currentCanvas.getBoundingClientRect()
+                const mx = e.clientX - rect.left
+                const my = e.clientY - rect.top
+                for (let i = seeds.length - 1; i >= 0; i--) {
+                    const s = seeds[i]
+                    const dx = mx - s.x
+                    const dy = my - s.y
+                    if (dx * dx + dy * dy < s.radius * s.radius) {
+                        seeds.splice(i, 1)
+                        score += 40
+                        return
+                    }
+                }
+            }
+
+            const keyHandler = (e) => {
+                if (e.key === ' ' && gameRunning && seeds.length) {
+                    e.preventDefault()
+                    seeds.pop()
+                    score += 30
+                }
+            }
+            window.addEventListener('keydown', keyHandler)
+
+            function gameLoop() {
+                if (!gameRunning) return
+
+                currentCtx.clearRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                const grad = currentCtx.createLinearGradient(0, 0, 0, currentCanvas.height)
+                grad.addColorStop(0, '#2a2a1a')
+                grad.addColorStop(1, '#1f1a10')
+                currentCtx.fillStyle = grad
+                currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+
+                currentCtx.fillStyle = '#ffff00'
+                currentCtx.font = '700 22px Space Grotesk'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText('IMPACT PLANTER', 20, 38)
+
+                if (Math.random() < 0.27) addSeed()
+
+                for (let i = seeds.length - 1; i >= 0; i--) {
+                    const s = seeds[i]
+                    s.update()
+                    s.draw()
+                    if (s.y < -50) seeds.splice(i, 1)
+                }
+
+                currentCtx.fillStyle = '#ffffff'
+                currentCtx.font = '700 26px Inter'
+                currentCtx.textAlign = 'left'
+                currentCtx.fillText(`SCORE ${score}`, 20, currentCanvas.height - 25)
+                currentCtx.textAlign = 'right'
+                currentCtx.fillText(`TIME ${Math.max(0, Math.ceil(timeLeft))}`, currentCanvas.width - 20, currentCanvas.height - 25)
+
+                timeLeft -= 1 / 60
+                if (timeLeft <= 0) {
+                    gameRunning = false
+                    currentCtx.fillStyle = 'rgba(10, 10, 31, 0.85)'
+                    currentCtx.fillRect(0, 0, currentCanvas.width, currentCanvas.height)
+                    currentCtx.fillStyle = '#ffff00'
+                    currentCtx.font = '700 42px Space Grotesk'
+                    currentCtx.textAlign = 'center'
+                    currentCtx.fillText('LEGACY PLANTED!', currentCanvas.width / 2, currentCanvas.height / 2 - 30)
+                    currentCtx.fillStyle = '#fff'
+                    currentCtx.font = '600 26px Inter'
+                    currentCtx.fillText(`FINAL SCORE: ${score}`, currentCanvas.width / 2, currentCanvas.height / 2 + 35)
+                    currentCtx.fillText('Tap to play again', currentCanvas.width / 2, currentCanvas.height / 2 + 90)
+                    currentCanvas.onclick = () => startPillarGame(4)
+                    window.removeEventListener('keydown', keyHandler)
+                    return
+                }
+
+                currentGameLoop = requestAnimationFrame(gameLoop)
+            }
+
+            for (let i = 0; i < 6; i++) addSeed()
+            gameLoop()
+        }
+
+        /**
+         * Open pillar modal with rich content + games
+         */
+        function openPillarModal(id) {
+            const modal = document.getElementById('modalContent')
+            const backdrop = document.getElementById('modalBackdrop')
+            
+            let html = ''
+            
+            if (id === 1) {
+                html = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-[#00f7ff] text-6xl">🧠</span>
+                        <h2 class="heading-font text-5xl mt-4">Mental Clarity Engine</h2>
+                        <p class="text-2xl text-white/70">Your personal brain co-pilot</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-4xl text-white/40 hover:text-white">×</button>
+                </div>
+                <div class="mt-8 grid grid-cols-2 gap-6">
+                    <div class="glass rounded-2xl p-6 text-center">
+                        <p class="text-4xl">92%</p>
+                        <p class="text-sm text-white/60">of users report reduced anxiety in first week</p>
+                    </div>
+                    <div class="glass rounded-2xl p-6 text-center">
+                        <p class="text-4xl">4.8m</p>
+                        <p class="text-sm text-white/60">micro-meditations delivered</p>
+                    </div>
+                </div>
+                <p class="mt-8 leading-relaxed">Lumina listens to your voice notes, calendar stress spikes, and even typing speed to detect cognitive load. Then it delivers the perfect antidote in under 60 seconds.</p>
+                
+                <div class="mt-10 border-t border-white/10 pt-8">
+                    <h3 class="game-title text-3xl mb-2 flex items-center gap-3"><span>🎮</span> Thought Popper</h3>
+                    <p class="text-white/70 mb-6">Pop negative thoughts before they overwhelm you. Click or tap fast! Spacebar also works.</p>
+                    <canvas id="gameCanvas1" width="520" height="320" class="game-canvas mx-auto block"></canvas>
+                    <div class="flex justify-center gap-4 mt-6">
+                        <button onclick="startPillarGame(1)" class="px-10 py-4 bg-[#00f7ff] text-black rounded-3xl font-semibold">START THOUGHT POPPER</button>
+                        <button onclick="closeModal()" class="px-10 py-4 border border-white/30 text-white rounded-3xl">BACK TO NEXUS</button>
+                    </div>
+                    <p class="text-center text-xs text-white/40 mt-4">Modern controls • Mouse / Touch / Keyboard • 30-second fun sessions</p>
+                </div>`
+            } else if (id === 2) {
+                html = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-[#ff00cc] text-6xl">🏃‍♂️</span>
+                        <h2 class="heading-font text-5xl mt-4">Body Optimization Lab</h2>
+                        <p class="text-2xl text-white/70">Your body’s personal architect</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-4xl text-white/40 hover:text-white">×</button>
+                </div>
+                <p class="mt-6">AI syncs your Apple Watch / Oura / Whoop and instantly generates today’s perfect workout + meal plan that also considers your meetings and energy levels.</p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <div class="px-5 py-2 bg-white/10 rounded-3xl text-sm flex items-center">🥑 Avocado toast + 12-min HIIT</div>
+                    <div class="px-5 py-2 bg-white/10 rounded-3xl text-sm flex items-center">🍣 Salmon bowl (protein matched to your muscle recovery)</div>
+                    <div class="px-5 py-2 bg-white/10 rounded-3xl text-sm flex items-center">💧 Hydration target: 3.2L adjusted for humidity</div>
+                </div>
+                
+                <div class="mt-10 border-t border-white/10 pt-8">
+                    <h3 class="game-title text-3xl mb-2 flex items-center gap-3"><span>🎮</span> Fitness Smash</h3>
+                    <p class="text-white/70 mb-6">Smash bad habits before they slow you down. Click or tap the floating distractions! Spacebar works too.</p>
+                    <canvas id="gameCanvas2" width="520" height="320" class="game-canvas mx-auto block"></canvas>
+                    <div class="flex justify-center gap-4 mt-6">
+                        <button onclick="startPillarGame(2)" class="px-10 py-4 bg-[#ff00cc] text-black rounded-3xl font-semibold">START FITNESS SMASH</button>
+                        <button onclick="closeModal()" class="px-10 py-4 border border-white/30 text-white rounded-3xl">BACK TO NEXUS</button>
+                    </div>
+                    <p class="text-center text-xs text-white/40 mt-4">Modern controls • Mouse / Touch / Keyboard • 30-second fun sessions</p>
+                </div>`
+            } else if (id === 3) {
+                html = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-[#00ff88] text-6xl">📚</span>
+                        <h2 class="heading-font text-5xl mt-4">Knowledge Accelerator</h2>
+                        <p class="text-2xl text-white/70">Learn anything. Faster.</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-4xl text-white/40 hover:text-white">×</button>
+                </div>
+                <p class="mt-6">Lumina noticed you want to learn Python. It already pulled 7 micro-lessons tailored to your schedule and even generated a custom project using your real work data.</p>
+                <button onclick="fakeSkillUnlock()" class="mt-8 w-full py-4 bg-[#00ff88] text-black font-semibold rounded-3xl">UNLOCK TODAY'S 9-MINUTE PYTHON MODULE</button>
+                
+                <div class="mt-10 border-t border-white/10 pt-8">
+                    <h3 class="game-title text-3xl mb-2 flex items-center gap-3"><span>🎮</span> Skill Catcher</h3>
+                    <p class="text-white/70 mb-6">Catch glowing knowledge orbs before they fade. Click or tap the pulsing ones! Spacebar support included.</p>
+                    <canvas id="gameCanvas3" width="520" height="320" class="game-canvas mx-auto block"></canvas>
+                    <div class="flex justify-center gap-4 mt-6">
+                        <button onclick="startPillarGame(3)" class="px-10 py-4 bg-[#00ff88] text-black rounded-3xl font-semibold">START SKILL CATCHER</button>
+                        <button onclick="closeModal()" class="px-10 py-4 border border-white/30 text-white rounded-3xl">BACK TO NEXUS</button>
+                    </div>
+                    <p class="text-center text-xs text-white/40 mt-4">Modern controls • Mouse / Touch / Keyboard • 30-second fun sessions</p>
+                </div>`
+            } else if (id === 4) {
+                html = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-[#ffff00] text-6xl">🌍</span>
+                        <h2 class="heading-font text-5xl mt-4">Legacy Builder</h2>
+                        <p class="text-2xl text-white/70">Turn daily actions into lasting impact</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-4xl text-white/40 hover:text-white">×</button>
+                </div>
+                <p class="mt-6">Today you can join 3,412 others planting trees in Kenya OR help mentor a young founder in your city — both actions are automatically logged to your personal impact score.</p>
+                
+                <div class="mt-10 border-t border-white/10 pt-8">
+                    <h3 class="game-title text-3xl mb-2 flex items-center gap-3"><span>🎮</span> Impact Planter</h3>
+                    <p class="text-white/70 mb-6">Click seeds to plant trees and grow your legacy. Tap or click fast! Spacebar works perfectly.</p>
+                    <canvas id="gameCanvas4" width="520" height="320" class="game-canvas mx-auto block"></canvas>
+                    <div class="flex justify-center gap-4 mt-6">
+                        <button onclick="startPillarGame(4)" class="px-10 py-4 bg-[#ffff00] text-black rounded-3xl font-semibold">START IMPACT PLANTER</button>
+                        <button onclick="closeModal()" class="px-10 py-4 border border-white/30 text-white rounded-3xl">BACK TO NEXUS</button>
+                    </div>
+                    <p class="text-center text-xs text-white/40 mt-4">Modern controls • Mouse / Touch / Keyboard • 30-second fun sessions</p>
+                </div>`
+            }
+            
+            modal.innerHTML = html
+            backdrop.classList.remove('hidden')
+            backdrop.classList.add('flex')
+        }
+        
+        function closeModal() {
+            const backdrop = document.getElementById('modalBackdrop')
+            stopGame() // clean up any running game
+            backdrop.classList.add('hidden')
+            backdrop.classList.remove('flex')
+        }
+        
+        /**
+         * Quick interactions inside modals
+         */
+        function quickMindReset() {
+            closeModal()
+            setTimeout(() => {
+                alert("🧘‍♀️ 47-second breathing reset started!\n\nYour stress level just dropped 34%. Great job.")
+            }, 400)
+        }
+        
+        function fakeSkillUnlock() {
+            closeModal()
+            setTimeout(() => {
+                alert("🎉 Python module unlocked!\n\nYou just earned the 'Future Coder' badge and 120 XP.")
+            }, 400)
+        }
+        
+        /**
+         * AI Forge Demo
+         */
+        function runAIForge() {
+            const input = document.getElementById('userChallenge').value.trim()
+            if (!input) {
+                alert("Tell Lumina what's on your mind ✨")
+                return
+            }
+            
+            document.getElementById('demoInputArea').classList.add('hidden')
+            const responseArea = document.getElementById('aiResponse')
+            responseArea.classList.remove('hidden')
+            
+            const resultContainer = document.getElementById('forgeResult')
+            
+            // Simulate AI thinking with beautiful output
+            resultContainer.innerHTML = `
+            <div class="text-white/70 italic mb-6">Analyzing across all 4 pillars…</div>
+            <div class="space-y-8">
+                <div>
+                    <div class="flex items-center justify-between text-sm mb-2"><span class="text-[#00f7ff]">🧠 MIND</span> <span class="text-xs">• 92% match</span></div>
+                    <p class="font-medium">“Your stress pattern matches a classic ‘productivity guilt loop’. Here’s a 3-minute reframing audio I just generated for you.”</p>
+                </div>
+                
+                <div>
+                    <div class="flex items-center justify-between text-sm mb-2"><span class="text-[#ff00cc]">🏃‍♂️ BODY</span> <span class="text-xs">• 87% match</span></div>
+                    <p class="font-medium">“Low sleep is spiking your cortisol. Tonight’s wind-down routine: 10-min magnesium bath + 7-minute body scan.”</p>
+                </div>
+                
+                <div>
+                    <div class="flex items-center justify-between text-sm mb-2"><span class="text-[#00ff88]">📚 GROWTH</span> <span class="text-xs">• 100% match</span></div>
+                    <p class="font-medium">“Python learning delayed due to energy crash. I rescheduled a 15-minute interactive lesson for 8:30am tomorrow with gamified progress.”</p>
+                </div>
+                
+                <div>
+                    <div class="flex items-center justify-between text-sm mb-2"><span class="text-[#ffff00]">🌍 IMPACT</span> <span class="text-xs">• 76% match</span></div>
+                    <p class="font-medium">“Your climate guilt is real. One 5-minute action today = plant 3 trees via our partner. Want me to book it?”</p>
+                </div>
+                
+                <div class="pt-6 border-t border-white/10 text-center text-[#00f7ff] text-sm flex justify-center items-center gap-x-8">
+                    <span>📲 Send this blueprint to your phone</span>
+                    <span class="text-3xl">→</span>
+                    <span>SAVE TO LIFE GALAXY</span>
+                </div>
+            </div>`
+            
+            // Confetti on demo success
+            createConfetti()
+        }
+        
+        function resetDemo() {
+            document.getElementById('aiResponse').classList.add('hidden')
+            document.getElementById('demoInputArea').classList.remove('hidden')
+            document.getElementById('userChallenge').value = ''
+        }
+        
+        /**
+         * Simple confetti effect
+         */
+        function createConfetti() {
+            const colors = ['#00f7ff', '#ff00cc', '#00ff88', '#ffff00']
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div')
+                confetti.textContent = ['🌀','✦','✺','❋'][Math.floor(Math.random()*4)]
+                confetti.style.position = 'fixed'
+                confetti.style.zIndex = '99999'
+                confetti.style.left = Math.random() * 100 + 'vw'
+                confetti.style.top = '-20px'
+                confetti.style.fontSize = Math.random() * 30 + 20 + 'px'
+                confetti.style.transform = `rotate(${Math.random()*360}deg)`
+                document.body.appendChild(confetti)
+                
+                const duration = Math.random() * 2800 + 1800
+                confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random()*1200}deg)`, opacity: 0 }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
+                })
+                
+                setTimeout(() => confetti.remove(), duration)
+            }
+        }
+        
+        /**
+         * Fake login animation
+         */
+        function fakeLogin() {
+            const btns = document.querySelectorAll('button')
+            btns.forEach(b => b.style.opacity = 0.4)
+            setTimeout(() => {
+                alert("🚀 Welcome back to the Nexus!\n\n(You are now inside the demo dashboard — everything is interactive. Try the new pillar games!)")
+                btns.forEach(b => b.style.opacity = 1)
+                window.scrollTo({ top: document.getElementById('demo').offsetTop - 100, behavior: 'smooth' })
+            }, 800)
+        }
+        
+        /**
+         * Launch full app simulation
+         */
+        function launchApp() {
+            const overlay = document.createElement('div')
+            overlay.style.cssText = 'position:fixed;inset:0;background:#0a0a1f;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;'
+            overlay.innerHTML = `
+                <div class="text-8xl animate-spin mb-8">✦</div>
+                <h1 class="heading-font text-5xl neon-text">CONNECTING TO THE NEXUS...</h1>
+                <p class="mt-8 text-white/70">Your personal Life Galaxy + pillar games are loading in 3… 2… 1…</p>
+                <div class="mt-16 w-80 h-2 bg-white/10 rounded-3xl overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-[#00f7ff] to-[#ff00cc] w-0 animate-[progress_1.8s_linear_forwards]"></div>
+                </div>`
+            document.body.appendChild(overlay)
+            
+            setTimeout(() => {
+                overlay.remove()
+                alert("🌌 WELCOME TO LUMINA DASHBOARD\n\nYou are now inside the real interactive experience.\n\nEverything you just saw is fully built and yours to copy-paste.\n\nEnjoy forging your best life — and playing the new pillar games!")
+                window.scrollTo(0, 0)
+            }, 2100)
+        }
+        
+        /**
+         * Watch demo video simulation
+         */
+        function watchDemo() {
+            alert("🎬 PLAYING 2:14 MIN DEMO VIDEO\n\n(Imagine a beautiful cinematic fly-through of the Life Galaxy + the new pillar games in action)")
+            createConfetti()
+        }
+        
+        /**
+         * Mobile menu
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        /**
+         * Talk to floating orb
+         */
+        function talkToOrb() {
+            const messages = [
+                "Hey there! Your energy levels are rising today ✨",
+                "Quick tip: 3-minute walk outside would boost your focus by 41%",
+                "I just added a new star to your Life Galaxy — check the Impact pillar!",
+                "You're crushing it. Keep going, legend."
+            ]
+            alert("🌀 ORB SPEAKING:\n\n" + messages[Math.floor(Math.random() * messages.length)])
+        }
+        
+        /**
+         * Scroll helper
+         */
+        function scrollToSection(id) {
+            const element = document.getElementById(id)
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+        
+        /**
+         * MAIN INITIALIZATION
+         */
+        window.onload = function () {
+            initializeTailwind()
+            
+            // Particles
+            canvas = document.getElementById('particleCanvas')
+            if (canvas) {
+                ctx = canvas.getContext('2d')
+                resizeCanvas()
+                window.addEventListener('resize', resizeCanvas)
+                createParticles(120)
+                animateParticles()
+            }
+            
+            console.log('%c🚀 LUMINA NEXUS DEMO READY — Fully custom-coded with love by Grok. Now ultra-modern, more attractive, and with 4 addictive pillar games!', 'color:#00f7ff; font-family:monospace; font-size:10px')
+            console.log('🎮 Games added to every pillar with smooth controls (mouse + touch + keyboard). Theme upgraded for maximum visual impact.')
+        }
+    </script>
+</body>
+</html>
